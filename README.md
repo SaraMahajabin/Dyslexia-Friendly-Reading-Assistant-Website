@@ -112,6 +112,17 @@ Open the local URL printed in the terminal (typically `http://localhost:5173`).
 
 ---
 
+## Deployment (GitHub Pages)
+
+This repository includes an automated GitHub Actions workflow (`.github/workflows/deploy.yml`) that builds and deploys the site whenever changes are pushed to `main`.
+
+1. Open **Settings → Pages** in the GitHub repository.
+2. Under **Build and deployment → Source**, select **GitHub Actions**.
+3. Once the workflow finishes, your live site will be available at:
+   `https://saramahajabin.github.io/Dyslexia-Friendly-Reading-Assistant-Website/`
+
+---
+
 ## Privacy & Client-Side Architecture
 
 All text processing, PDF parsing, TTS synthesis, preference storage, and experiment logging run **100% locally in the user's browser**. No uploaded documents or reading activity are sent to any external server.
