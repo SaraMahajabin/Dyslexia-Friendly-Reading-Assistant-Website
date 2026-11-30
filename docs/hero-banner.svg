@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="55%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E1B4B"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="22%" cy="35%" r="45%">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="85%" cy="65%" r="45%">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="logoBg" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2DD4BF"/>
+      <stop offset="55%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="250" y1="80" x2="680" y2="140" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#99F6E4"/>
+      <stop offset="100%" stop-color="#A5B4FC"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="320" rx="22" fill="url(#bg)"/>
+  <rect width="1200" height="320" rx="22" fill="url(#glow1)"/>
+  <rect width="1200" height="320" rx="22" fill="url(#glow2)"/>
+  <rect x="1" y="1" width="1198" height="318" rx="21" stroke="#334155" stroke-opacity="0.7" stroke-width="2"/>
+
+  <!-- Subtle background reading lines -->
+  <g opacity="0.12">
+    <rect x="770" y="54" width="350" height="10" rx="5" fill="#94A3B8"/>
+    <rect x="770" y="82" width="290" height="10" rx="5" fill="#94A3B8"/>
+    <rect x="756" y="106" width="380" height="22" rx="6" fill="#FDE047"/>
+    <rect x="770" y="140" width="320" height="10" rx="5" fill="#94A3B8"/>
+    <rect x="770" y="168" width="260" height="10" rx="5" fill="#94A3B8"/>
+    <rect x="770" y="196" width="340" height="10" rx="5" fill="#94A3B8"/>
+    <rect x="770" y="224" width="220" height="10" rx="5" fill="#94A3B8"/>
+  </g>
+
+  <!-- Logo Mark -->
+  <g transform="translate(76, 94)">
+    <rect width="128" height="128" rx="32" fill="url(#logoBg)"/>
+    <path d="M24 38C24 34.686 26.686 32 30 32H55C59.418 32 63 35.582 63 40V94C63 91.239 60.761 89 58 89H30C26.686 89 24 86.314 24 83V38Z" fill="#0F172A" fill-opacity="0.93"/>
+    <path d="M104 38C104 34.686 101.314 32 98 32H73C68.582 32 65 35.582 65 40V94C65 91.239 67.239 89 70 89H98C101.314 89 104 86.314 104 83V38Z" fill="#0F172A" fill-opacity="0.83"/>
+    <rect x="33" y="44" width="20" height="5" rx="2.5" fill="#94A3B8"/>
+    <rect x="33" y="56" width="20" height="6" rx="3" fill="#FDE047"/>
+    <rect x="33" y="69" width="15" height="5" rx="2.5" fill="#94A3B8"/>
+    <rect x="75" y="44" width="20" height="5" rx="2.5" fill="#94A3B8"/>
+    <rect x="75" y="56" width="20" height="6" rx="3" fill="#FDE047"/>
+    <rect x="75" y="69" width="17" height="5" rx="2.5" fill="#94A3B8"/>
+    <rect x="20" y="53" width="88" height="12" rx="6" fill="#FDE047" fill-opacity="0.22"/>
+  </g>
+
+  <!-- Title & Subtitle -->
+  <text x="242" y="132" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="56" font-weight="800" fill="url(#titleGrad)" letter-spacing="-1">
+    DyslexEase
+  </text>
+  <text x="244" y="172" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="22" font-weight="500" fill="#CBD5E1">
+    Dyslexia-Friendly Reading Assistant &amp; Controlled HCI Usability Lab
+  </text>
+
+  <!-- Feature Pills -->
+  <g transform="translate(242, 206)" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="700">
+    <rect x="0" y="0" width="176" height="36" rx="18" fill="#134E4A" stroke="#2DD4BF" stroke-opacity="0.5"/>
+    <text x="88" y="23" text-anchor="middle" fill="#99F6E4">OpenDyslexic + Bangla</text>
+
+    <rect x="190" y="0" width="164" height="36" rx="18" fill="#1E293B" stroke="#38BDF8" stroke-opacity="0.5"/>
+    <text x="272" y="23" text-anchor="middle" fill="#BAE6FD">Web Speech TTS Sync</text>
+
+    <rect x="368" y="0" width="142" height="36" rx="18" fill="#1E1B4B" stroke="#818CF8" stroke-opacity="0.55"/>
+    <text x="439" y="23" text-anchor="middle" fill="#C7D2FE">In-Browser PDF.js</text>
+
+    <rect x="524" y="0" width="184" height="36" rx="18" fill="#312E81" stroke="#A78BFA" stroke-opacity="0.55"/>
+    <text x="616" y="23" text-anchor="middle" fill="#DDD6FE">A/B + Paired t-Test</text>
+
+    <rect x="722" y="0" width="154" height="36" rx="18" fill="#064E3B" stroke="#34D399" stroke-opacity="0.55"/>
+    <text x="799" y="23" text-anchor="middle" fill="#A7F3D0">WCAG AA/AAA</text>
+  </g>
+</svg>

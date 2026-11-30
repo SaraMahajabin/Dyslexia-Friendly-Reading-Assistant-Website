@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 220" fill="none">
+  <rect width="1100" height="220" rx="18" fill="#0B1120" stroke="#1E293B" stroke-width="2"/>
+  <text x="550" y="38" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="800" fill="#99F6E4" letter-spacing="1">
+    HCI RESEARCH &amp; ENGINEERING PIPELINE (CSC 602 / SEN 505 / CSE 490)
+  </text>
+
+  <!-- Step 1 -->
+  <rect x="28" y="64" width="188" height="126" rx="14" fill="#0F172A" stroke="#2DD4BF" stroke-opacity="0.45"/>
+  <circle cx="56" cy="92" r="14" fill="#134E4A"/>
+  <text x="56" y="97" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="800" fill="#2DD4BF">1</text>
+  <text x="80" y="96" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#F8FAFC">Needfinding</text>
+  <text x="44" y="124" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#94A3B8">Personas &amp; Empathy</text>
+  <text x="44" y="142" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#94A3B8">Crowding Simulation</text>
+  <text x="44" y="160" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#2DD4BF">Lecture 1 &amp; 2</text>
+
+  <path d="M222 127H244" stroke="#2DD4BF" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Step 2 -->
+  <rect x="248" y="64" width="188" height="126" rx="14" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.45"/>
+  <circle cx="276" cy="92" r="14" fill="#0C4A6E"/>
+  <text x="276" y="97" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="800" fill="#38BDF8">2</text>
+  <text x="300" y="96" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#F8FAFC">Inclusive UI</text>
+  <text x="264" y="124" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#94A3B8">OpenDyslexic &amp; Lexend</text>
+  <text x="264" y="142" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#94A3B8">6 WCAG Overlays</text>
+  <text x="264" y="160" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#38BDF8">Lecture 3 &amp; 5</text>
+
+  <path d="M442 127H464" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Step 3 -->
+  <rect x="468" y="64" width="188" height="126" rx="14" fill="#0F172A" stroke="#818CF8" stroke-opacity="0.45"/>
+  <circle cx="496" cy="92" r="14" fill="#312E81"/>
+  <text x="496" y="97" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="800" fill="#A5B4FC">3</text>
+  <text x="520" y="96" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#F8FAFC">Multimodal</text>
+  <text x="484" y="124" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#94A3B8">Web Speech TTS Sync</text>
+  <text x="484" y="142" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#94A3B8">PDF.js + Syllable Dots</text>
+  <text x="484" y="160" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#A5B4FC">Lecture 5</text>
+
+  <path d="M662 127H684" stroke="#818CF8" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Step 4 -->
+  <rect x="688" y="64" width="188" height="126" rx="14" fill="#0F172A" stroke="#A78BFA" stroke-opacity="0.45"/>
+  <circle cx="716" cy="92" r="14" fill="#4C1D95"/>
+  <text x="716" y="97" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="800" fill="#DDD6FE">4</text>
+  <text x="740" y="96" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#F8FAFC">A/B Study</text>
+  <text x="704" y="124" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#94A3B8">Counterbalanced Trials</text>
+  <text x="704" y="142" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#94A3B8">WPM + Quiz + SUS</text>
+  <text x="704" y="160" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#DDD6FE">Lecture 4</text>
+
+  <path d="M882 127H904" stroke="#A78BFA" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Step 5 -->
+  <rect x="908" y="64" width="164" height="126" rx="14" fill="#0F172A" stroke="#34D399" stroke-opacity="0.5"/>
+  <circle cx="936" cy="92" r="14" fill="#064E3B"/>
+  <text x="936" y="97" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="800" fill="#34D399">5</text>
+  <text x="960" y="96" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#F8FAFC">Analysis</text>
+  <text x="924" y="124" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#94A3B8">Live Paired t-test</text>
+  <text x="924" y="142" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#94A3B8">p-value + CSV Export</text>
+  <text x="924" y="160" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#34D399">Hypothesis PDF</text>
+</svg>

@@ -1,91 +1,164 @@
-# DyslexEase — Dyslexia-Friendly Reading Assistant
+<div align="center">
 
-![React](https://img.shields.io/badge/React-19.3-61DAFB?logo=react&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-6.x-646CFF?logo=vite&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.3-06B6D4?logo=tailwindcss&logoColor=white)
-![WCAG AA](https://img.shields.io/badge/Accessibility-WCAG_AA-10B981)
-![HCI Course Project](https://img.shields.io/badge/Course-CSC_602_%2F_SEN_505_%2F_CSE_490-6366F1)
+![DyslexEase Banner](./docs/hero-banner.svg)
 
-An accessible, client-side reading assistant and controlled **Human-Computer Interaction (HCI)** usability testing platform built for **CSC 602 / SEN 505 / CSE 490**.
+<br/>
 
-**DyslexEase** helps readers with dyslexia, visual crowding, and reading fatigue transform dense digital text or uploaded PDFs into comfortable, customizable typography paired with synchronized audio playback—and includes a built-in within-subjects A/B experiment to measure its impact empirically.
+[![Live Demo](https://img.shields.io/badge/Live_Website-GitHub_Pages-2DD4BF?style=for-the-badge&logo=github&logoColor=0F172A)](https://saramahajabin.github.io/Dyslexia-Friendly-Reading-Assistant-Website/)
+[![React](https://img.shields.io/badge/React-19.3-61DAFB?style=for-the-badge&logo=react&logoColor=0F172A)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-6.x-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.3-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![WCAG AA/AAA](https://img.shields.io/badge/Accessibility-WCAG_AA%2FAAA-10B981?style=for-the-badge)](https://www.w3.org/WAI/standards-guidelines/wcag/)
 
----
+<br/>
 
-## Key Features
+**An inclusive, privacy-first web reading assistant and empirical HCI usability lab built for CSE 490 / SEN 505 / CSC 602.**
 
-### 1. Reading Studio (`ReadingStudio.jsx`)
-- **Dyslexia-Friendly Typography:** Switch between **OpenDyslexic**, **Lexend**, **Atkinson Hyperlegible**, **Verdana**, and **Noto Sans Bengali** (supports both English and Bangla text).
-- **Live Spacing & Size Sliders:** Adjust font size (`14–32px`), letter spacing (`0–6px`), word spacing (`0–18px`), and line height (`1.3×–3.0×`) in real time.
-- **6 Low-Glare Tinted Overlays:** *Warm Cream* (`#FEFCE8`), *Soft Blue* (`#EFF6FF`), *Soft Peach* (`#FFF7ED`), *Calm Mint* (`#F0FDF4`), *Lavender* (`#FAF5FF`), and *Low-Glare Dark* (`#111827`).
-- **Quick Profiles & Local Persistence:** One-click presets (*Balanced Study*, *High Support*, *Night Comfort*) automatically saved in `localStorage` (`dyslexease_settings_v1`) with instant `Reset`.
-- **Visual Tracking & Cognitive Aids:**
-  - **Reading Guide Ruler:** Smooth mouse-tracking highlight strip to prevent losing your line.
-  - **Paragraph Focus Mode:** Dims inactive paragraphs to lower visual clutter.
-  - **Bionic Word Anchors:** Bold-prefixes word beginnings to anchor eye fixation.
-- **Multimodal Text-to-Speech (TTS):** Uses the browser `window.speechSynthesis` API (`en-US` and `bn-BD` auto-detection) with adjustable speed (`0.60×–1.50×`), live word highlighting, and double-click-to-read from any word.
-- **Client-Side PDF & Text Import:** Upload `.pdf` files (extracts selectable text across up to 15 pages using `pdfjs-dist`), upload `.txt` files, paste custom text, or load built-in English/Bangla samples.
+[🚀 Try Live App](https://saramahajabin.github.io/Dyslexia-Friendly-Reading-Assistant-Website/) • [🛠️ Features](#-feature-showcase) • [🧪 A/B Experiment](#-controlled-ab-experiment--paired-t-test) • [💻 Run Locally](#-getting-started)
 
-### 2. Before / After Comparison (`BeforeAfterCompare.jsx`)
-- Side-by-side visual comparison contrasting dense justified serif formatting (`Times New Roman`, `13px`, `#FFFFFF` glare) against DyslexEase's accessible formatting (`Lexend`, `18px`, `2.05×` line height, warm cream tint, left alignment).
-
-### 3. Controlled A/B Experiment Mode (`ExperimentMode.jsx`)
-- **Counterbalanced Within-Subjects Design:** Participants read two equivalent passages (`Passage A` and `Passage B`) under *Standard* vs. *DyslexEase* conditions (`Standard First → DyslexEase Second` or vice versa).
-- **Automated Metrics:** Measures reading time (`performance.now()`), **Words Per Minute (WPM)**, **comprehension accuracy (%)** via 3-question checks, and the **10-item System Usability Scale (SUS, 0–100)**.
-- **Research Data Export:** Persists sessions locally (`dyslexease_experiment_logs_v1`) and exports participant data as `dyslexease_hci_experiment.csv` for paired *t*-tests in Python, R, SPSS, or Excel.
-
-### 4. HCI Course Map (`CourseResearch.jsx`)
-- Documents the single-sentence **Research Question**, primary & secondary **User Personas**, **Independent/Dependent Variables**, **Sampling Plan** (purposive + convenience sampling), and **Hypotheses** ($H_0$ / $H_1$ at $\alpha = 0.05$).
+</div>
 
 ---
 
-## Tech Stack
+> [!NOTE]
+> **Why DyslexEase?** Standard web pages pack dense serif text onto stark `#FFFFFF` backgrounds, triggering visual crowding, line skipping, and reading fatigue. DyslexEase transforms any pasted text or uploaded PDF into an adaptive visual + audio environment while running a built-in controlled experiment to measure reading speed (WPM), comprehension, and usability (SUS).
 
-| Layer | Technology | Role |
+---
+
+## ✨ Visual Interface Preview
+
+<div align="center">
+
+![DyslexEase Reading Studio Showcase](./docs/studio-showcase.svg)
+
+</div>
+
+---
+
+## 🎯 Feature Showcase
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🔤 Adaptive Typography &amp; Overlays</h3>
+      <ul>
+        <li><b>5 Specialized Fonts:</b> <code>OpenDyslexic</code>, <code>Lexend</code>, <code>Atkinson Hyperlegible</code>, <code>Verdana</code>, and <code>Noto Sans Bengali</code> (English + Bangla).</li>
+        <li><b>Granular Spacing:</b> Live sliders for font size (<code>14–32px</code>), letter spacing (<code>0–6px</code>), word spacing (<code>0–18px</code>), and line height (<code>1.3×–3.0×</code>).</li>
+        <li><b>6 Low-Glare Overlays:</b> Warm Cream, Soft Blue, Soft Peach, Calm Mint, Lavender, and Low-Glare Dark.</li>
+        <li><b>Live WCAG 2.1 Meter:</b> Automatically calculates exact contrast ratio and <code>AA / AAA</code> grade.</li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <h3>🔊 Multimodal &amp; Cognitive Aids</h3>
+      <ul>
+        <li><b>Reading Guide Ruler:</b> Mouse- and touch-draggable horizontal strip that anchors eye tracking across lines.</li>
+        <li><b>Bionic Word Anchors &amp; Syllable Dots:</b> Bold word prefixes + toggleable <code>in·ter·act</code> syllable breaks.</li>
+        <li><b>Paragraph Focus Mode:</b> Dims inactive paragraphs to lower cognitive load.</li>
+        <li><b>Web Speech API TTS:</b> Word-highlighted narration (<code>0.60×–1.50×</code>) with <code>en-US</code> &amp; <code>bn-BD</code> detection.</li>
+        <li><b>Client-Side PDF.js Import:</b> Extracts selectable text from uploaded <code>.pdf</code> and <code>.txt</code> files in-browser.</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>👁️ Before / After + Empathy Simulator</h3>
+      <ul>
+        <li>Side-by-side comparison of dense justified serif text vs. DyslexEase formatting.</li>
+        <li><b>Simulate Visual Crowding Toggle:</b> Lets neurotypical evaluators briefly feel letter-jitter and tight-line tracking fatigue.</li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <h3>📱 Responsive &amp; Privacy-First</h3>
+      <ul>
+        <li>Smooth scrolling &amp; collapsible mobile controls tuned for <b>phone, tablet, and desktop</b>.</li>
+        <li>Saved quick profiles (<i>Balanced Study</i>, <i>High Support</i>, <i>Night Comfort</i>) via <code>localStorage</code>.</li>
+        <li><b>100% Client-Side:</b> Zero backend tracking—uploaded PDFs never leave your device.</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+---
+
+## 🎓 HCI Course Alignment & Research Pipeline
+
+<div align="center">
+
+![HCI Research Pipeline](./docs/hci-workflow.svg)
+
+</div>
+
+```mermaid
+flowchart LR
+    A[Participant Setup &amp; Consent] --> B{Counterbalanced Order}
+    B -->|Order 1| C1[Standard UI → Quiz] --> D1[DyslexEase UI → Quiz]
+    B -->|Order 2| D2[DyslexEase UI → Quiz] --> C2[Standard UI → Quiz]
+    D1 --> E[10-Item SUS Scale]
+    C2 --> E
+    E --> F[Live WPM, Accuracy &amp; Paired t-Test + CSV Export]
+```
+
+### 🧪 Controlled A/B Experiment & Paired *t*-Test
+- **Research Question:** *Does an adaptive, dyslexia-friendly web reading interface with customizable typography, tinted overlays, and synchronized voice highlighting significantly improve reading speed, comprehension accuracy, and perceived usability compared to standard web formatting?*
+- **Independent Variable (IV):** Interface Format (`Standard Web UI` vs. `DyslexEase UI`).
+- **Dependent Variables (DVs):** Reading Speed (`WPM`), Comprehension Accuracy (`%`), and System Usability Scale (`SUS 0–100`).
+- **Built-in Analytics:** Once `n ≥ 2` sessions are saved locally, `ExperimentMode` computes **Mean WPM**, **Mean Accuracy**, **Mean SUS**, **Paired *t*-test ($t$, $df$, two-tailed $p$-value)**, and exports `dyslexease_hci_experiment.csv` for external verification.
+
+---
+
+## 🧰 Tech Stack
+
+| Layer | Technology | Purpose |
 |---|---|---|
-| **UI Framework** | React `19.3.1` (`react`, `react-dom`) | Modular 4-tab SPA |
-| **Build Tool** | Vite `6.x` + `@vitejs/plugin-react` | Dev server & static production bundler |
-| **Styling** | Tailwind CSS `4.3.5` (`@tailwindcss/vite`) | Responsive accessible UI & custom font utilities |
-| **Icons** | Lucide React `1.84.0` | Crisp UI iconography |
-| **PDF Extraction** | `pdfjs-dist` `6.5.438` | In-browser PDF text parsing (no server upload) |
-| **Browser APIs** | Web Speech API, Web Storage API, Performance & Blob APIs | Multimodal TTS, preference persistence, WPM timing, CSV export |
-| **Linter** | Oxlint `1.94.0` | Fast static code checks |
+| **Frontend** | React `19.3.1`, React DOM | Modular 4-tab SPA (`Reading Studio`, `Before / After`, `A/B Experiment`, `HCI Course Map`) |
+| **Build & Tooling** | Vite `6.x`, `@vitejs/plugin-react` | Instant HMR & GitHub Pages subpath bundling |
+| **Styling** | Tailwind CSS `4.3.5` (`@tailwindcss/vite`) | Responsive layout, smooth scrolling, and custom font classes |
+| **Icons** | Lucide React `1.84.0` | Accessible UI iconography |
+| **PDF Parsing** | `pdfjs-dist` `6.5.438` | In-browser `.pdf` text extraction (`<= 15` pages) |
+| **Browser APIs** | Web Speech API, Web Storage API, Performance &amp; Blob APIs | Synchronized TTS, local presets/logs, WPM timing, CSV export |
+| **Quality & CI/CD** | Oxlint `1.94.0` + GitHub Actions | Zero-warning linting &amp; automated GitHub Pages deployment |
 
 ---
 
-## Project Structure
+<details>
+<summary><b>📂 Project Structure (Click to expand)</b></summary>
 
 ```text
 dyslexease-web/
+├── .github/workflows/
+│   └── deploy.yml                  # Automated GitHub Pages CI/CD pipeline
+├── docs/
+│   ├── hero-banner.svg             # README hero banner graphic
+│   ├── studio-showcase.svg         # Reading Studio UI overview graphic
+│   └── hci-workflow.svg            # HCI research pipeline graphic
 ├── public/
-│   └── favicon.svg
+│   └── favicon.svg                 # Custom open-book + reading-guide SVG icon
 ├── src/
 │   ├── components/
-│   │   ├── BeforeAfterCompare.jsx   # Standard vs. DyslexEase side-by-side view
-│   │   ├── CourseResearch.jsx       # HCI personas, research question & stats plan
-│   │   ├── ExperimentMode.jsx       # Counterbalanced A/B trials, SUS & CSV export
-│   │   ├── Navbar.jsx               # Accessible 4-tab header navigation
-│   │   └── ReadingStudio.jsx        # Typography, overlays, ruler, PDF import & TTS
+│   │   ├── BeforeAfterCompare.jsx  # Side-by-side comparison + empathy simulator
+│   │   ├── CourseResearch.jsx      # Personas, research question &amp; study plan
+│   │   ├── ExperimentMode.jsx      # Counterbalanced A/B trials, SUS &amp; t-test
+│   │   ├── Logo.jsx                # Custom brand SVG component
+│   │   ├── Navbar.jsx              # Responsive 4-tab header navigation
+│   │   └── ReadingStudio.jsx       # Fonts, overlays, ruler, PDF import &amp; TTS
 │   ├── data/
-│   │   └── courseContent.js         # Fonts, overlays, presets, passages & SUS items
+│   │   └── courseContent.js        # Fonts, overlays, presets, passages &amp; SUS items
 │   ├── utils/
-│   │   └── pdfExtractor.js          # pdfjs-dist worker setup & text extraction
-│   ├── App.jsx                      # Root view switcher
-│   ├── index.css                    # Tailwind CSS + font utility classes
-│   └── main.jsx                     # React entry point
-├── index.html                       # Google Fonts & OpenDyslexic CDN links
+│   │   ├── pdfExtractor.js         # Client-side PDF.js worker &amp; text extractor
+│   │   └── stats.js                # WCAG 2.1 contrast, syllables &amp; paired t-test
+│   ├── App.jsx                     # Root tab controller + smooth scroll
+│   ├── index.css                   # Tailwind CSS, smooth scroll &amp; animations
+│   └── main.jsx                    # React root entry point
+├── index.html
 ├── package.json
 └── vite.config.js
 ```
 
+</details>
+
 ---
 
-## Getting Started
-
-### Prerequisites
-- **Node.js** `v18+` (verified on `v24.18.0`) and **npm**
-
-### Installation & Local Development
+## 💻 Getting Started
 
 ```bash
 # 1. Clone the repository
@@ -95,40 +168,21 @@ cd Dyslexia-Friendly-Reading-Assistant-Website
 # 2. Install dependencies
 npm install
 
-# 3. Start the development server
+# 3. Start local development server
 npm run dev
 ```
 
-Open the local URL printed in the terminal (typically `http://localhost:5173`).
-
-### Available Scripts
-
-| Command | Description |
+| Script | Action |
 |---|---|
-| `npm run dev` | Starts Vite development server with HMR |
-| `npm run build` | Builds optimized static production bundle into `dist/` |
-| `npm run preview` | Previews the production build locally |
-| `npm run lint` | Runs `oxlint` static analysis across source files |
+| `npm run dev` | Start Vite dev server with HMR (`http://localhost:5173`) |
+| `npm run build` | Build production static bundle into `dist/` |
+| `npm run preview` | Preview the built production bundle locally |
+| `npm run lint` | Run `oxlint` static checks across source files |
 
 ---
 
-## Deployment (GitHub Pages)
+<div align="center">
 
-This repository includes an automated GitHub Actions workflow (`.github/workflows/deploy.yml`) that builds and deploys the site whenever changes are pushed to `main`.
+Built with ❤️ for **CSC 602 / SEN 505 / CSE 490 — Human-Computer Interaction** · [Open Live Website](https://saramahajabin.github.io/Dyslexia-Friendly-Reading-Assistant-Website/)
 
-1. Open **Settings → Pages** in the GitHub repository.
-2. Under **Build and deployment → Source**, select **GitHub Actions**.
-3. Once the workflow finishes, your live site will be available at:
-   `https://saramahajabin.github.io/Dyslexia-Friendly-Reading-Assistant-Website/`
-
----
-
-## Privacy & Client-Side Architecture
-
-All text processing, PDF parsing, TTS synthesis, preference storage, and experiment logging run **100% locally in the user's browser**. No uploaded documents or reading activity are sent to any external server.
-
----
-
-## Academic Context
-
-Developed as an HCI course project for **CSC 602 / SEN 505 / CSE 490 (User Interface Design & Development / Special Topics in CSE)**, applying User-Centered Design, Inclusive & Assistive Technology, Multimodal Interaction, Heuristic Evaluation, and Controlled Experimentation.
+</div>
