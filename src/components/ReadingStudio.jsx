@@ -54,9 +54,15 @@ export default function ReadingStudio() {
   const [activeParaIndex, setActiveParaIndex] = useState(0);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [rulerY, setRulerY] = useState(80);
+  const [voices, setVoices] = useState(() =>
+    'speechSynthesis' in window ? window.speechSynthesis.getVoices() || [] : []
+  );
+  const [voiceMode, setVoiceMode] = useState('auto'); // 'auto' | 'bn' | 'en' | `voice:<voiceURI>`
+  const [ttsNotice, setTtsNotice] = useState('');
 
   const readerRef = useRef(null);
   const fallbackTimerRef = useRef(null);
+  const speechRunIdRef = useRef(0);
   const wordRefs = useRef({});
 
   useEffect(() => {
@@ -68,6 +74,7 @@ export default function ReadingStudio() {
   }, [settings]);
 
   const stopSpeech = () => {
+    speechRunIdRef.current += 1;
     if (fallbackTimerRef.current) {
       clearInterval(fallbackTimerRef.current);
       fallbackTimerRef.current = null;
@@ -78,12 +85,22 @@ export default function ReadingStudio() {
     setIsSpeaking(false);
   };
 
+  const refreshVoices = () => {
+    if (!('speechSynthesis' in window)) return;
+    const list = window.speechSynthesis.getVoices() || [];
+    setVoices(list);
+  };
+
   useEffect(() => {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = refreshVoices;
+    }
     return () => {
       if (fallbackTimerRef.current) {
         clearInterval(fallbackTimerRef.current);
       }
       if ('speechSynthesis' in window) {
+        window.speechSynthesis.onvoiceschanged = null;
         window.speechSynthesis.cancel();
       }
     };
@@ -129,79 +146,181 @@ export default function ReadingStudio() {
     OVERLAY_OPTIONS.find((o) => o.id === settings.overlay) || OVERLAY_OPTIONS[0];
   const contrastInfo = computeContrastRatio(currentOverlay.bg, currentOverlay.text);
 
+  const banglaVoices = useMemo(() => {
+    return voices
+      .filter(
+        (v) =>
+          v.lang.toLowerCase().startsWith('bn') ||
+          /bengali|bangla|বাংলা/i.test(v.name)
+      )
+      .sort((a, b) => {
+        const aBd = a.lang.toLowerCase() === 'bn-bd' ? 0 : 1;
+        const bBd = b.lang.toLowerCase() === 'bn-bd' ? 0 : 1;
+        return aBd - bBd;
+      });
+  }, [voices]);
+
+  const englishVoices = useMemo(() => {
+    return voices.filter((v) => v.lang.toLowerCase().startsWith('en'));
+  }, [voices]);
+
+  const hasBanglaText = useMemo(() => /[\u0980-\u09FF]/.test(rawText), [rawText]);
+
+  const pickVoiceForLang = (langType) => {
+    if (voiceMode.startsWith('voice:')) {
+      const targetUri = voiceMode.slice(6);
+      const exact = voices.find((v) => v.voiceURI === targetUri);
+      if (exact) return exact;
+    }
+    if (langType === 'bn') {
+      return (
+        banglaVoices.find((v) => v.lang.toLowerCase() === 'bn-bd') ||
+        banglaVoices[0] ||
+        null
+      );
+    }
+    return (
+      englishVoices.find((v) => v.lang.toLowerCase() === 'en-us') ||
+      englishVoices[0] ||
+      null
+    );
+  };
+
+  const buildSpeechSegments = (slice) => {
+    if (voiceMode === 'bn') {
+      return [{ langType: 'bn', tokens: slice }];
+    }
+    if (voiceMode === 'en' || voiceMode.startsWith('voice:')) {
+      const langType =
+        voiceMode.startsWith('voice:') &&
+        banglaVoices.some((v) => `voice:${v.voiceURI}` === voiceMode)
+          ? 'bn'
+          : 'en';
+      return [{ langType, tokens: slice }];
+    }
+
+    // Auto mode: group adjacent words by script (Bangla vs English) so bilingual text speaks naturally
+    const segments = [];
+    slice.forEach((token) => {
+      const tokenLang = /[\u0980-\u09FF]/.test(token.word) ? 'bn' : 'en';
+      const last = segments[segments.length - 1];
+      if (!last || last.langType !== tokenLang) {
+        segments.push({ langType: tokenLang, tokens: [token] });
+      } else {
+        last.tokens.push(token);
+      }
+    });
+    return segments;
+  };
+
   const startSpeechFrom = (startIndex = 0) => {
     if (!('speechSynthesis' in window) || flatWords.length === 0) return;
 
     stopSpeech();
-    const slice = flatWords.slice(startIndex);
-    const spokenText = slice.map((t) => t.word).join(' ');
-    const utterance = new SpeechSynthesisUtterance(spokenText);
-    utterance.rate = settings.ttsRate;
+    setTtsNotice('');
 
-    // Detect Bengali characters to auto-hint voice language
-    if (/[\u0980-\u09FF]/.test(spokenText)) {
-      utterance.lang = 'bn-BD';
-    } else {
-      utterance.lang = 'en-US';
+    const runId = speechRunIdRef.current;
+    const slice = flatWords.slice(startIndex);
+    const segments = buildSpeechSegments(slice);
+
+    if (segments.some((s) => s.langType === 'bn') && banglaVoices.length === 0) {
+      setTtsNotice(
+        'No Bangla TTS voice detected in this browser. Open in Microsoft Edge (Nabanita/Pradeep Bangla), Chrome with Google বাংলা, or install Bengali (Bangladesh) speech in Windows Settings.'
+      );
     }
 
-    let boundaryFired = false;
-    const sliceOffsets = [];
-    let offset = 0;
-    slice.forEach((item) => {
-      sliceOffsets.push({ ...item, relOffset: offset });
-      offset += item.word.length + 1;
-    });
+    setIsSpeaking(true);
 
-    utterance.onboundary = (event) => {
-      if (event.name === 'word' || typeof event.charIndex === 'number') {
-        boundaryFired = true;
+    const speakSegmentAt = (segIndex) => {
+      if (speechRunIdRef.current !== runId) return;
+      if (segIndex >= segments.length) {
+        stopSpeech();
+        setActiveWordIndex(-1);
+        return;
+      }
+
+      const seg = segments[segIndex];
+      const spokenText = seg.tokens.map((t) => t.word).join(' ');
+      const utterance = new SpeechSynthesisUtterance(spokenText);
+      utterance.rate = settings.ttsRate;
+
+      const chosenVoice = pickVoiceForLang(seg.langType);
+      if (chosenVoice) {
+        utterance.voice = chosenVoice;
+        utterance.lang = chosenVoice.lang;
+      } else {
+        utterance.lang = seg.langType === 'bn' ? 'bn-BD' : 'en-US';
+      }
+
+      let boundaryFired = false;
+      const segOffsets = [];
+      let offset = 0;
+      seg.tokens.forEach((item) => {
+        segOffsets.push({ ...item, relOffset: offset });
+        offset += item.word.length + 1;
+      });
+
+      utterance.onboundary = (event) => {
+        if (speechRunIdRef.current !== runId) return;
+        if (event.name === 'word' || typeof event.charIndex === 'number') {
+          boundaryFired = true;
+          if (fallbackTimerRef.current) {
+            clearInterval(fallbackTimerRef.current);
+            fallbackTimerRef.current = null;
+          }
+          let matched = segOffsets[0];
+          for (let i = 0; i < segOffsets.length; i++) {
+            if (segOffsets[i].relOffset <= event.charIndex) {
+              matched = segOffsets[i];
+            } else {
+              break;
+            }
+          }
+          if (matched) {
+            setActiveWordIndex(matched.globalIdx);
+            setActiveParaIndex(matched.paraIdx);
+          }
+        }
+      };
+
+      utterance.onend = () => {
+        if (speechRunIdRef.current !== runId) return;
         if (fallbackTimerRef.current) {
           clearInterval(fallbackTimerRef.current);
           fallbackTimerRef.current = null;
         }
-        let matched = sliceOffsets[0];
-        for (let i = 0; i < sliceOffsets.length; i++) {
-          if (sliceOffsets[i].relOffset <= event.charIndex) {
-            matched = sliceOffsets[i];
-          } else {
-            break;
-          }
-        }
-        if (matched) {
-          setActiveWordIndex(matched.globalIdx);
-          setActiveParaIndex(matched.paraIdx);
-        }
-      }
-    };
+        speakSegmentAt(segIndex + 1);
+      };
 
-    utterance.onend = () => {
-      stopSpeech();
-      setActiveWordIndex(-1);
-    };
+      utterance.onerror = () => {
+        if (speechRunIdRef.current !== runId) return;
+        stopSpeech();
+      };
 
-    utterance.onerror = () => {
-      stopSpeech();
-    };
+      setActiveWordIndex(seg.tokens[0].globalIdx);
+      setActiveParaIndex(seg.tokens[0].paraIdx);
 
-    setIsSpeaking(true);
-    setActiveWordIndex(startIndex);
-    setActiveParaIndex(flatWords[startIndex]?.paraIdx ?? 0);
-    window.speechSynthesis.speak(utterance);
-
-    // Fallback paced highlight for voices/browsers that don't emit onboundary
-    let cursor = startIndex;
-    const msPerWord = Math.round(370 / settings.ttsRate);
-    fallbackTimerRef.current = setInterval(() => {
-      if (boundaryFired) return;
-      cursor += 1;
-      if (cursor >= flatWords.length) {
+      if (fallbackTimerRef.current) {
         clearInterval(fallbackTimerRef.current);
-        return;
       }
-      setActiveWordIndex(cursor);
-      setActiveParaIndex(flatWords[cursor].paraIdx);
-    }, msPerWord);
+      let localCursor = 0;
+      const msPerWord = Math.round(370 / settings.ttsRate);
+      fallbackTimerRef.current = setInterval(() => {
+        if (boundaryFired || speechRunIdRef.current !== runId) return;
+        localCursor += 1;
+        if (localCursor >= seg.tokens.length) {
+          clearInterval(fallbackTimerRef.current);
+          fallbackTimerRef.current = null;
+          return;
+        }
+        setActiveWordIndex(seg.tokens[localCursor].globalIdx);
+        setActiveParaIndex(seg.tokens[localCursor].paraIdx);
+      }, msPerWord);
+
+      window.speechSynthesis.speak(utterance);
+    };
+
+    speakSegmentAt(0);
   };
 
   const handleToggleSpeech = () => {
@@ -533,48 +652,105 @@ export default function ReadingStudio() {
         </section>
 
         {/* Multimodal Audio Toolbar */}
-        <section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-800 bg-slate-900/90 px-5 py-3.5">
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={handleToggleSpeech}
-              className="inline-flex items-center gap-2 rounded-xl bg-teal-400 px-4 py-2 text-xs font-bold text-slate-950 transition hover:bg-teal-300"
-            >
-              {isSpeaking ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-              {isSpeaking ? 'Pause Voice' : 'Read Aloud (TTS)'}
-            </button>
+        <section className="rounded-2xl border border-slate-800 bg-slate-900/90 px-4 py-3.5 sm:px-5 space-y-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={handleToggleSpeech}
+                className="inline-flex min-h-[38px] items-center gap-2 rounded-xl bg-teal-400 px-4 py-2 text-xs font-bold text-slate-950 transition hover:bg-teal-300"
+              >
+                {isSpeaking ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+                {isSpeaking ? 'Pause Voice' : 'Read Aloud (TTS)'}
+              </button>
 
-            <button
-              type="button"
-              onClick={() => {
-                stopSpeech();
-                setActiveWordIndex(-1);
-              }}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 px-3 py-2 text-xs font-semibold text-slate-300 hover:border-slate-500"
-            >
-              <Square className="h-3.5 w-3.5" />
-              Stop
-            </button>
+              <button
+                type="button"
+                onClick={() => {
+                  stopSpeech();
+                  setActiveWordIndex(-1);
+                }}
+                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-slate-700 px-3 py-2 text-xs font-semibold text-slate-300 hover:border-slate-500"
+              >
+                <Square className="h-3.5 w-3.5" />
+                Stop
+              </button>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-300">
+              <label htmlFor="voice-select" className="font-semibold text-slate-400">
+                Voice:
+              </label>
+              <select
+                id="voice-select"
+                value={voiceMode}
+                onChange={(e) => {
+                  stopSpeech();
+                  setVoiceMode(e.target.value);
+                  setTtsNotice('');
+                }}
+                className="max-w-[210px] rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs font-medium text-slate-200 focus:border-teal-400 focus:outline-none"
+              >
+                <option value="auto">Auto (EN + Bangla)</option>
+                <option value="bn">
+                  Bangla ({banglaVoices[0] ? banglaVoices[0].name.slice(0, 22) : 'bn-BD'})
+                </option>
+                <option value="en">
+                  English ({englishVoices[0] ? englishVoices[0].name.slice(0, 22) : 'en-US'})
+                </option>
+                {banglaVoices.map((v) => (
+                  <option key={v.voiceURI} value={`voice:${v.voiceURI}`}>
+                    🇧🇩 {v.name} ({v.lang})
+                  </option>
+                ))}
+                {englishVoices.slice(0, 6).map((v) => (
+                  <option key={v.voiceURI} value={`voice:${v.voiceURI}`}>
+                    🇺🇸 {v.name} ({v.lang})
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="flex items-center gap-2.5 text-xs text-slate-300">
+              <Volume2 className="h-4 w-4 text-teal-400" />
+              <span>Speed:</span>
+              <input
+                type="range"
+                min="0.6"
+                max="1.5"
+                step="0.05"
+                value={settings.ttsRate}
+                onChange={(e) => updateSetting('ttsRate', Number(e.target.value))}
+                className="w-20 accent-teal-400 sm:w-24"
+              />
+              <span className="font-bold text-teal-400">{settings.ttsRate.toFixed(2)}×</span>
+            </div>
+
+            <div className="text-xs text-slate-400">
+              {wordCount} words · ~{estMinutes} min read
+            </div>
           </div>
 
-          <div className="flex items-center gap-3 text-xs text-slate-300">
-            <Volume2 className="h-4 w-4 text-teal-400" />
-            <span>Speed:</span>
-            <input
-              type="range"
-              min="0.6"
-              max="1.5"
-              step="0.05"
-              value={settings.ttsRate}
-              onChange={(e) => updateSetting('ttsRate', Number(e.target.value))}
-              className="w-24 accent-teal-400"
-            />
-            <span className="font-bold text-teal-400">{settings.ttsRate.toFixed(2)}×</span>
-          </div>
-
-          <div className="text-xs text-slate-400">
-            {wordCount} words · ~{estMinutes} min read
-          </div>
+          {hasBanglaText && (
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/80 pt-2 text-[11px]">
+              {banglaVoices.length > 0 ? (
+                <span className="text-emerald-300">
+                  🔊 Bangla Speaking Voice Ready: <strong>{banglaVoices[0].name}</strong> ({banglaVoices[0].lang})
+                </span>
+              ) : (
+                <span className="text-amber-300">
+                  ⚠️ {ttsNotice || 'No Bangla voice detected in this browser yet — try Microsoft Edge or Chrome online (Google বাংলা).'}
+                </span>
+              )}
+              <button
+                type="button"
+                onClick={refreshVoices}
+                className="font-semibold text-teal-400 hover:underline"
+              >
+                ↻ Refresh Voices ({voices.length})
+              </button>
+            </div>
+          )}
         </section>
 
         {/* Adaptive Reader Canvas */}
