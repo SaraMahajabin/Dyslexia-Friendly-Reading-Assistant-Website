@@ -77,3 +77,74 @@ For readers with dyslexia, closely packed letters can appear to crowd, swap, or 
 By combining iterative prototyping, heuristic evaluation, and controlled usability testing, designers can verify with measurable evidence whether an interface actually reduces user errors and improves task completion.`,
   },
 };
+
+export const EXPERIMENT_PASSAGES = {
+  A: {
+    id: 'A',
+    title: 'Passage A: Attention & Visual Crowding',
+    text: `Visual crowding occurs when surrounding letters interfere with recognizing a target letter in a word. Standard web pages frequently use tight line spacing and stark white backgrounds that increase glare and force readers to re-read the same line multiple times. Research in assistive typography demonstrates that widening inter-letter spacing by just ten to fifteen percent significantly lowers word recognition errors among struggling readers without slowing down fluent readers.`,
+    questions: [
+      {
+        q: 'What causes visual crowding on standard web pages?',
+        options: [
+          'Surrounding letters interfering with target letter recognition',
+          'Using large font sizes above 24 pixels',
+          'Playing audio while scrolling down',
+        ],
+        correct: 0,
+      },
+      {
+        q: 'What effect does widening inter-letter spacing by 10–15% have?',
+        options: [
+          'It slows down fluent readers dramatically',
+          'It significantly lowers word recognition errors',
+          'It removes the need for headings',
+        ],
+        correct: 1,
+      },
+      {
+        q: 'Why do stark white backgrounds create difficulty for some readers?',
+        options: [
+          'They hide paragraph breaks',
+          'They increase glare and cause line re-reading',
+          'They disable browser zoom',
+        ],
+        correct: 1,
+      },
+    ],
+  },
+  B: {
+    id: 'B',
+    title: 'Passage B: Multimodal Reading Support',
+    text: `Multimodal interaction pairs two or more human sensory channels to improve comprehension and lower mental fatigue. When digital text tools combine synchronized audio narration with visual word highlighting, readers no longer rely solely on decoding visual symbols under time pressure. Dual-channel reinforcement helps learners maintain steady focus across long academic documents while reducing eye strain during extended study sessions.`,
+    questions: [
+      {
+        q: 'How does multimodal interaction improve reading comprehension?',
+        options: [
+          'By removing all visual text from the screen',
+          'By pairing two or more human sensory channels',
+          'By doubling the speed of animations',
+        ],
+        correct: 1,
+      },
+      {
+        q: 'What benefit comes from combining synchronized audio with word highlighting?',
+        options: [
+          'Readers do not rely solely on decoding visual symbols under pressure',
+          'Files become smaller in storage size',
+          'Fonts automatically switch to italics',
+        ],
+        correct: 0,
+      },
+      {
+        q: 'What physical symptom does dual-channel reinforcement help reduce?',
+        options: [
+          'Keyboard wear',
+          'Eye strain during extended study sessions',
+          'Battery drain',
+        ],
+        correct: 1,
+      },
+    ],
+  },
+};
