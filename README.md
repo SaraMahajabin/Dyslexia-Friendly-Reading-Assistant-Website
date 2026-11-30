@@ -15,3 +15,24 @@ An accessible, client-side web application and controlled HCI usability testing 
 - **Before / After Comparison:** Side-by-side demonstration contrasting standard dense serif layout against inclusive typography.
 - **Controlled A/B Experiment Mode:** Counterbalanced within-subjects trials measuring **WPM**, **comprehension accuracy (%)**, and **System Usability Scale (SUS 0–100)** with CSV export for paired *t*-tests.
 - **HCI Course Map:** Research question, user personas, independent/dependent variables, sampling plan, and hypothesis formulation.
+
+## Tech Stack
+
+- **Frontend:** React 19, Vite 6, Tailwind CSS v4
+- **Icons:** Lucide React
+- **PDF Extraction:** `pdfjs-dist`
+- **Browser APIs:** Web Speech API (`speechSynthesis`), Web Storage API (`localStorage`), Performance & Blob APIs
+- **Linting:** Oxlint
+
+## Running Locally
+
+```bash
+npm install
+npm run dev
+```
+
+Build for production:
+
+```bash
+npm run build
+```
