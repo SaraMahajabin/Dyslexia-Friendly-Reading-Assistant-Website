@@ -1,4 +1,5 @@
 import { BookOpen, Columns2, FlaskConical, GraduationCap } from 'lucide-react';
+import Logo from './Logo';
 
 const TABS = [
   { id: 'studio', label: 'Reading Studio', icon: BookOpen },
@@ -13,9 +14,7 @@ export default function Navbar({ activeTab, onChangeTab }) {
       <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 sm:gap-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-teal-400 to-indigo-500 text-base font-extrabold text-slate-950 shadow-lg shadow-teal-500/20 sm:h-10 sm:w-10 sm:text-lg">
-              DE
-            </div>
+            <Logo className="h-9 w-9 sm:h-10 sm:w-10" />
             <div>
               <h1 className="text-sm font-extrabold tracking-tight text-white sm:text-base">
                 Dyslex<span className="text-teal-400">Ease</span>
