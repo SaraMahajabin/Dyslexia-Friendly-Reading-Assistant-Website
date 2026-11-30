@@ -5,3 +5,19 @@
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
   }
 }
+
+.font-opendyslexic {
+  font-family: 'OpenDyslexic', 'Lexend', 'Arial', sans-serif;
+}
+
+.font-lexend {
+  font-family: 'Lexend', 'Inter', sans-serif;
+}
+
+.font-atkinson {
+  font-family: 'Atkinson Hyperlegible', 'Verdana', sans-serif;
+}
+
+.font-verdana {
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
