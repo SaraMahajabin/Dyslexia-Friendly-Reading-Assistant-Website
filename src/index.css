@@ -1,8 +1,16 @@
 @import "tailwindcss";
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
   body {
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    overscroll-behavior-y: smooth;
   }
 }
 
@@ -24,6 +32,21 @@
 
 .font-bengali {
   font-family: 'Noto Sans Bengali', 'Lexend', sans-serif;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Comfortable touch-friendly range sliders across phone, tablet, and desktop */
+input[type="range"] {
+  min-height: 28px;
+  cursor: pointer;
 }
 
 :focus-visible {

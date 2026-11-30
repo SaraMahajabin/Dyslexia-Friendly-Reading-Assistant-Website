@@ -44,10 +44,15 @@ export default function ExperimentMode() {
   const firstPassage = EXPERIMENT_PASSAGES.A;
   const secondPassage = EXPERIMENT_PASSAGES.B;
 
+  const goToStep = (nextStep) => {
+    setStep(nextStep);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const beginExperiment = () => {
     setQuizAnswers({});
     setTrialStart(performance.now());
-    setStep('trial1');
+    goToStep('trial1');
   };
 
   const finishReadingTrial = (trialNum) => {
@@ -63,7 +68,7 @@ export default function ExperimentMode() {
       [`${condition}Wpm`]: wpm,
     }));
     setQuizAnswers({});
-    setStep(trialNum === 1 ? 'quiz1' : 'quiz2');
+    goToStep(trialNum === 1 ? 'quiz1' : 'quiz2');
   };
 
   const submitQuiz = (trialNum) => {
@@ -82,9 +87,9 @@ export default function ExperimentMode() {
 
     if (trialNum === 1) {
       setTrialStart(performance.now());
-      setStep('trial2');
+      goToStep('trial2');
     } else {
-      setStep('sus');
+      goToStep('sus');
     }
   };
 
@@ -104,7 +109,7 @@ export default function ExperimentMode() {
     } catch {
       // Ignore storage error
     }
-    setStep('results');
+    goToStep('results');
   };
 
   const exportCsv = () => {
@@ -197,14 +202,14 @@ export default function ExperimentMode() {
               {item.options.map((opt, oIdx) => (
                 <label
                   key={oIdx}
-                  className="flex cursor-pointer items-center gap-2.5 text-xs text-slate-300 sm:text-sm"
+                  className="flex min-h-[42px] cursor-pointer items-center gap-3 rounded-lg border border-slate-800/80 bg-slate-900/60 px-3 py-2 text-xs text-slate-300 transition hover:border-teal-400/50 sm:text-sm"
                 >
                   <input
                     type="radio"
                     name={`q-${qIdx}`}
                     checked={quizAnswers[qIdx] === oIdx}
                     onChange={() => setQuizAnswers((p) => ({ ...p, [qIdx]: oIdx }))}
-                    className="accent-teal-400"
+                    className="h-4 w-4 shrink-0 accent-teal-400"
                   />
                   <span>{opt}</span>
                 </label>
@@ -302,7 +307,7 @@ export default function ExperimentMode() {
                 <span className="max-w-lg text-xs text-slate-200 sm:text-sm">
                   {idx + 1}. {q}
                 </span>
-                <div className="flex gap-2">
+                <div className="flex w-full justify-between gap-2 sm:w-auto sm:justify-start">
                   {[1, 2, 3, 4, 5].map((val) => (
                     <button
                       key={val}
@@ -314,7 +319,7 @@ export default function ExperimentMode() {
                           return next;
                         })
                       }
-                      className={`h-8 w-8 rounded-lg text-xs font-bold ${
+                      className={`h-10 flex-1 rounded-lg text-xs font-bold transition sm:h-9 sm:w-9 sm:flex-none ${
                         susAnswers[idx] === val
                           ? 'bg-teal-400 text-slate-950'
                           : 'bg-slate-800 text-slate-300 hover:bg-slate-700'

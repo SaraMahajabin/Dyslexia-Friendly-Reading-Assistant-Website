@@ -10,6 +10,7 @@ import {
   Sparkles,
   ChevronDown,
   ChevronUp,
+  SlidersHorizontal,
 } from 'lucide-react';
 import {
   FONT_OPTIONS,
@@ -45,7 +46,8 @@ export default function ReadingStudio() {
   });
 
   const [rawText, setRawText] = useState(SAMPLE_TEXTS.hci.content);
-  const [inputOpen, setInputOpen] = useState(true);
+  const [inputOpen, setInputOpen] = useState(false);
+  const [controlsOpen, setControlsOpen] = useState(false);
   const [uploadStatus, setUploadStatus] = useState('');
   const [activeWordIndex, setActiveWordIndex] = useState(-1);
   const [activeParaIndex, setActiveParaIndex] = useState(0);
@@ -54,6 +56,7 @@ export default function ReadingStudio() {
 
   const readerRef = useRef(null);
   const fallbackTimerRef = useRef(null);
+  const wordRefs = useRef({});
 
   useEffect(() => {
     try {
@@ -237,10 +240,19 @@ export default function ReadingStudio() {
     }
   };
 
-  const handleMouseMoveReader = (e) => {
+  useEffect(() => {
+    if (isSpeaking && activeWordIndex >= 0 && wordRefs.current[activeWordIndex]) {
+      wordRefs.current[activeWordIndex].scrollIntoView({
+        behavior: 'smooth',
+        block: 'nearest',
+      });
+    }
+  }, [activeWordIndex, isSpeaking]);
+
+  const handlePointerRulerMove = (clientY) => {
     if (!settings.ruler || !readerRef.current) return;
     const rect = readerRef.current.getBoundingClientRect();
-    setRulerY(Math.max(12, Math.min(rect.height - 48, e.clientY - rect.top - 22)));
+    setRulerY(Math.max(12, Math.min(rect.height - 48, clientY - rect.top - 22)));
   };
 
   const updateSetting = (key, value) => {
@@ -255,9 +267,29 @@ export default function ReadingStudio() {
       : 0;
 
   return (
-    <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[340px_1fr]">
+    <div className="mx-auto grid max-w-7xl grid-cols-1 gap-4 px-3 py-4 sm:gap-6 sm:px-6 sm:py-6 lg:grid-cols-[320px_1fr] xl:grid-cols-[340px_1fr]">
+      {/* MOBILE / TABLET COLLAPSIBLE CONTROLS TRIGGER */}
+      <div className="flex items-center justify-between rounded-2xl border border-slate-800 bg-slate-900/90 px-4 py-3 lg:hidden">
+        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-teal-400 sm:text-sm">
+          <SlidersHorizontal className="h-4 w-4" />
+          <span>Reading Controls</span>
+        </div>
+        <button
+          type="button"
+          onClick={() => setControlsOpen((v) => !v)}
+          className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:bg-slate-700"
+        >
+          {controlsOpen ? 'Hide Controls' : 'Customize'}
+          {controlsOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+        </button>
+      </div>
+
       {/* LEFT SIDEBAR: ACCESSIBILITY CONTROLS */}
-      <aside className="h-fit rounded-2xl border border-slate-800 bg-slate-900/90 p-5 lg:sticky lg:top-20">
+      <aside
+        className={`${
+          controlsOpen ? 'block' : 'hidden'
+        } h-fit rounded-2xl border border-slate-800 bg-slate-900/90 p-4 sm:p-5 lg:sticky lg:top-20 lg:block`}
+      >
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-sm font-bold uppercase tracking-wider text-teal-400">
             Reading Controls
@@ -539,13 +571,16 @@ export default function ReadingStudio() {
         {/* Adaptive Reader Canvas */}
         <section
           ref={readerRef}
-          onMouseMove={handleMouseMoveReader}
+          onMouseMove={(e) => handlePointerRulerMove(e.clientY)}
+          onTouchMove={(e) => {
+            if (e.touches?.[0]) handlePointerRulerMove(e.touches[0].clientY);
+          }}
           style={{
             backgroundColor: currentOverlay.bg,
             color: currentOverlay.text,
             borderColor: currentOverlay.border,
           }}
-          className={`relative min-h-[340px] overflow-hidden rounded-2xl border-2 p-6 shadow-xl transition-colors sm:p-8 ${currentFont.className}`}
+          className={`relative min-h-[300px] overflow-hidden rounded-2xl border-2 p-4 shadow-xl transition-colors sm:min-h-[340px] sm:p-6 md:p-8 ${currentFont.className}`}
         >
           {/* Reading Guide Ruler */}
           {settings.ruler && (
@@ -563,7 +598,7 @@ export default function ReadingStudio() {
               wordSpacing: `${settings.wordSpacing}px`,
               lineHeight: settings.lineHeight,
             }}
-            className="relative z-0 mx-auto max-w-[68ch] space-y-6"
+            className="relative z-0 mx-auto max-w-[68ch] space-y-5 break-words sm:space-y-6"
           >
             {paragraphTokens.length === 0 ? (
               <p className="opacity-60">Paste text or upload a PDF to begin reading.</p>
@@ -584,6 +619,9 @@ export default function ReadingStudio() {
                       return (
                         <span
                           key={token.globalIdx}
+                          ref={(el) => {
+                            if (el) wordRefs.current[token.globalIdx] = el;
+                          }}
                           onClick={(e) => {
                             e.stopPropagation();
                             setActiveParaIndex(token.paraIdx);
