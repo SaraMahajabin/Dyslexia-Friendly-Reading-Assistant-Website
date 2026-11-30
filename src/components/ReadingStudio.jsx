@@ -19,6 +19,7 @@ import {
   SAMPLE_TEXTS,
 } from '../data/courseContent';
 import { extractTextFromPdf } from '../utils/pdfExtractor';
+import { computeContrastRatio, formatWordWithSyllables } from '../utils/stats';
 
 const STORAGE_KEY = 'dyslexease_settings_v1';
 
@@ -126,6 +127,7 @@ export default function ReadingStudio() {
     FONT_OPTIONS.find((f) => f.id === settings.font) || FONT_OPTIONS[0];
   const currentOverlay =
     OVERLAY_OPTIONS.find((o) => o.id === settings.overlay) || OVERLAY_OPTIONS[0];
+  const contrastInfo = computeContrastRatio(currentOverlay.bg, currentOverlay.text);
 
   const startSpeechFrom = (startIndex = 0) => {
     if (!('speechSynthesis' in window) || flatWords.length === 0) return;
@@ -435,6 +437,12 @@ export default function ReadingStudio() {
               />
             ))}
           </div>
+          <div className="mt-2 flex items-center justify-between text-[11px] text-slate-400">
+            <span>{currentOverlay.name}</span>
+            <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 font-semibold text-emerald-300">
+              Contrast {contrastInfo.ratio}:1 · WCAG {contrastInfo.grade}
+            </span>
+          </div>
         </div>
 
         {/* Assistive Toggles */}
@@ -443,6 +451,7 @@ export default function ReadingStudio() {
             { key: 'ruler', label: 'Reading Guide Ruler', icon: Eye },
             { key: 'focusMode', label: 'Paragraph Focus Mode', icon: Sparkles },
             { key: 'bionic', label: 'Bionic Word Anchors', icon: Sparkles },
+            { key: 'syllables', label: 'Syllable Dots (in·ter·act)', icon: Sparkles },
           ].map(({ key, label }) => (
             <label
               key={key}
@@ -451,7 +460,7 @@ export default function ReadingStudio() {
               <span>{label}</span>
               <input
                 type="checkbox"
-                checked={settings[key]}
+                checked={Boolean(settings[key])}
                 onChange={(e) => updateSetting(key, e.target.checked)}
                 className="h-4 w-4 accent-teal-400"
               />
@@ -615,7 +624,10 @@ export default function ReadingStudio() {
                   >
                     {tokens.map((token) => {
                       const isCurrent = token.globalIdx === activeWordIndex;
-                      const bionic = settings.bionic ? formatBionicWord(token.word) : null;
+                      const displayWord = settings.syllables
+                        ? formatWordWithSyllables(token.word)
+                        : token.word;
+                      const bionic = settings.bionic ? formatBionicWord(displayWord) : null;
                       return (
                         <span
                           key={token.globalIdx}
@@ -643,7 +655,7 @@ export default function ReadingStudio() {
                               {bionic.rest}
                             </>
                           ) : (
-                            token.word
+                            displayWord
                           )}{' '}
                         </span>
                       );

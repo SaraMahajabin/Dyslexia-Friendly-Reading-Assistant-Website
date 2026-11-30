@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Download, Play, RotateCcw, CheckCircle2 } from 'lucide-react';
+import { BarChart3, CheckCircle2, Download, Play, RotateCcw, Trash2 } from 'lucide-react';
 import { EXPERIMENT_PASSAGES, SUS_QUESTIONS } from '../data/courseContent';
+import { computeStudyStats } from '../utils/stats';
 
 const RESULTS_KEY = 'dyslexease_experiment_logs_v1';
 
@@ -228,6 +229,115 @@ export default function ExperimentMode() {
     </div>
   );
 
+  const stats = computeStudyStats(savedLogs);
+
+  const clearLogs = () => {
+    setSavedLogs([]);
+    try {
+      localStorage.removeItem(RESULTS_KEY);
+    } catch {
+      // Ignore storage error
+    }
+  };
+
+  const renderStudySummary = () => {
+    if (!stats) return null;
+    const maxWpm = Math.max(stats.meanStdWpm, stats.meanAstWpm, 1);
+    return (
+      <div className="mt-6 rounded-2xl border border-slate-800 bg-slate-900/90 p-5 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2 text-sm font-bold text-white">
+            <BarChart3 className="h-4 w-4 text-teal-400" />
+            <span>Aggregate Study Analytics (n = {stats.n})</span>
+          </div>
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={exportCsv}
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-teal-400 hover:underline"
+            >
+              <Download className="h-3.5 w-3.5" />
+              CSV
+            </button>
+            <button
+              type="button"
+              onClick={clearLogs}
+              className="inline-flex items-center gap-1 text-xs font-semibold text-rose-400 hover:underline"
+            >
+              <Trash2 className="h-3.5 w-3.5" />
+              Clear
+            </button>
+          </div>
+        </div>
+
+        <div className="space-y-3 text-xs">
+          <div>
+            <div className="mb-1 flex justify-between text-slate-300">
+              <span>Mean Standard UI Speed</span>
+              <span className="font-bold text-rose-300">
+                {stats.meanStdWpm} WPM · {stats.meanStdAcc}% acc
+              </span>
+            </div>
+            <div className="h-2.5 overflow-hidden rounded-full bg-slate-800">
+              <div
+                style={{ width: `${Math.round((stats.meanStdWpm / maxWpm) * 100)}%` }}
+                className="h-full rounded-full bg-rose-400 transition-all"
+              />
+            </div>
+          </div>
+
+          <div>
+            <div className="mb-1 flex justify-between text-slate-300">
+              <span>Mean DyslexEase UI Speed</span>
+              <span className="font-bold text-teal-300">
+                {stats.meanAstWpm} WPM · {stats.meanAstAcc}% acc
+              </span>
+            </div>
+            <div className="h-2.5 overflow-hidden rounded-full bg-slate-800">
+              <div
+                style={{ width: `${Math.round((stats.meanAstWpm / maxWpm) * 100)}%` }}
+                className="h-full rounded-full bg-teal-400 transition-all"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 gap-3 border-t border-slate-800 pt-3 text-xs sm:grid-cols-3">
+          <div className="rounded-xl bg-slate-950/70 p-3">
+            <p className="text-slate-400">Mean SUS Score</p>
+            <p className="mt-0.5 text-base font-extrabold text-emerald-400">
+              {stats.meanSus} / 100
+            </p>
+          </div>
+          <div className="rounded-xl bg-slate-950/70 p-3">
+            <p className="text-slate-400">Paired t-test (WPM Diff)</p>
+            <p className="mt-0.5 text-base font-extrabold text-indigo-300">
+              {stats.tStat !== null ? `t(${stats.n - 1}) = ${stats.tStat}` : 'Need n ≥ 2'}
+            </p>
+          </div>
+          <div className="rounded-xl bg-slate-950/70 p-3">
+            <p className="text-slate-400">Significance (α = 0.05)</p>
+            <p
+              className={`mt-0.5 text-sm font-extrabold ${
+                stats.pValue === null
+                  ? 'text-slate-400'
+                  : stats.significant
+                  ? 'text-emerald-400'
+                  : 'text-amber-300'
+              }`}
+            >
+              {stats.pValue === null
+                ? 'Run 1 more trial'
+                : `p = ${stats.pValue < 0.001 ? '< 0.001' : stats.pValue.toFixed(3)} · ${
+                    stats.significant ? 'Reject H₀' : 'Keep H₀'
+                  }`}
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+  };
+
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
       <div className="mb-6">
@@ -386,29 +496,19 @@ export default function ExperimentMode() {
 
             <button
               type="button"
-              onClick={() => setStep('intro')}
+              onClick={() => goToStep('intro')}
               className="inline-flex items-center gap-2 rounded-xl border border-slate-700 px-4 py-2 text-xs font-bold text-slate-200 hover:border-teal-400"
             >
               <RotateCcw className="h-4 w-4" />
               Run Next Participant
             </button>
           </div>
+
+          {renderStudySummary()}
         </div>
       )}
 
-      {savedLogs.length > 0 && step === 'intro' && (
-        <div className="mt-6 flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/70 px-4 py-3 text-xs text-slate-300">
-          <span>{savedLogs.length} participant session(s) stored locally on this browser.</span>
-          <button
-            type="button"
-            onClick={exportCsv}
-            className="inline-flex items-center gap-1.5 font-bold text-teal-400 hover:underline"
-          >
-            <Download className="h-3.5 w-3.5" />
-            Download CSV
-          </button>
-        </div>
-      )}
+      {savedLogs.length > 0 && step === 'intro' && renderStudySummary()}
     </div>
   );
 }

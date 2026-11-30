@@ -1,6 +1,9 @@
-import { CheckCircle2, XCircle } from 'lucide-react';
+import { useState } from 'react';
+import { CheckCircle2, Eye, XCircle } from 'lucide-react';
 
 export default function BeforeAfterCompare() {
+  const [simulateCrowding, setSimulateCrowding] = useState(false);
+
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       <div className="mb-8 text-center">
@@ -11,31 +14,58 @@ export default function BeforeAfterCompare() {
           Standard Web Text vs. DyslexEase Format
         </h2>
         <p className="mx-auto mt-2 max-w-2xl text-sm text-slate-400">
-          Same content, side by side. Notice how typography, contrast, line width, and spacing directly transform visual crowding and cognitive load.
+          Same content, side by side. Toggle the empathy simulator on the left card to feel how tight spacing, glare, and visual crowding affect struggling readers.
         </p>
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {/* Standard Bad UI */}
         <article className="overflow-hidden rounded-2xl border border-rose-500/30 bg-slate-900">
-          <div className="flex items-center justify-between border-b border-rose-500/20 bg-rose-500/10 px-5 py-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-rose-500/20 bg-rose-500/10 px-5 py-3.5">
             <div className="flex items-center gap-2 font-bold text-rose-300">
               <XCircle className="h-5 w-5" />
               Standard Dense Interface
             </div>
-            <span className="text-xs font-semibold text-rose-300/80">High Visual Crowding</span>
+
+            <button
+              type="button"
+              onClick={() => setSimulateCrowding((v) => !v)}
+              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold transition ${
+                simulateCrowding
+                  ? 'bg-rose-500 text-white shadow-md shadow-rose-500/25'
+                  : 'border border-rose-400/40 bg-rose-500/10 text-rose-200 hover:bg-rose-500/20'
+              }`}
+            >
+              <Eye className="h-3.5 w-3.5" />
+              {simulateCrowding ? 'Stop Simulation' : 'Simulate Visual Crowding'}
+            </button>
           </div>
 
-          <div className="bg-white p-6 text-black" style={{ fontFamily: 'Times New Roman, serif', fontSize: '13px', lineHeight: 1.35, textAlign: 'justify' }}>
-            <p className="mb-2">
-              Visual crowding occurs when closely packed characters and narrow line spacing make individual letters appear to blur, merge, or swap positions during sustained reading. Justified margins create uneven rivers of white space across the paragraph that pull the reader&apos;s eyes vertically away from the current line.
-            </p>
-            <p>
-              Pure stark white backgrounds reflect excessive brightness onto the retina, increasing visual fatigue and forcing frequent backtracking across lines in long academic articles or online examination passages.
-            </p>
+          <div
+            className="bg-white p-6 text-black"
+            style={{
+              fontFamily: 'Times New Roman, serif',
+              fontSize: '13px',
+              lineHeight: 1.35,
+              textAlign: 'justify',
+            }}
+          >
+            <div className={simulateCrowding ? 'simulate-crowding' : ''}>
+              <p className="mb-2">
+                Visual crowding occurs when closely packed characters and narrow line spacing make individual letters appear to blur, merge, or swap positions during sustained reading. Justified margins create uneven rivers of white space across the paragraph that pull the reader&apos;s eyes vertically away from the current line.
+              </p>
+              <p>
+                Pure stark white backgrounds reflect excessive brightness onto the retina, increasing visual fatigue and forcing frequent backtracking across lines in long academic articles or online examination passages.
+              </p>
+            </div>
           </div>
 
           <ul className="space-y-1.5 px-5 py-4 text-xs text-slate-300">
+            {simulateCrowding && (
+              <li className="font-semibold text-rose-300">
+                • Empathy Simulation Active: notice how tight serif lines increase tracking fatigue
+              </li>
+            )}
             <li>• Serif font (Times New Roman) with decorative hooks</li>
             <li>• Small 13px text &amp; tight 1.35 line height</li>
             <li>• Full-justified alignment creating uneven word gaps</li>
