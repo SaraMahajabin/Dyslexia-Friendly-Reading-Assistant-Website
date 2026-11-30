@@ -51,6 +51,45 @@ export default function CourseResearch() {
           </p>
         </div>
       </div>
+
+      {/* Experiment & Stats Table */}
+      <div className="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-900 p-5">
+        <h3 className="mb-3 text-base font-bold text-white">
+          Controlled Experiment &amp; Statistical Analysis Plan (Lecture 4)
+        </h3>
+        <table className="w-full text-left text-xs sm:text-sm">
+          <thead>
+            <tr className="border-b border-slate-800 text-teal-400">
+              <th className="py-2 pr-4">Element</th>
+              <th className="py-2">Study Specification</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-slate-800/70 text-slate-300">
+            <tr>
+              <td className="py-2.5 pr-4 font-semibold text-white">Independent Variable (IV)</td>
+              <td className="py-2.5">Interface Condition: Standard Web Format vs. DyslexEase Format</td>
+            </tr>
+            <tr>
+              <td className="py-2.5 pr-4 font-semibold text-white">Dependent Variables (DVs)</td>
+              <td className="py-2.5">Reading Speed (WPM), Comprehension Accuracy (%), SUS Usability Score (0–100)</td>
+            </tr>
+            <tr>
+              <td className="py-2.5 pr-4 font-semibold text-white">Sampling Method</td>
+              <td className="py-2.5">Purposive + Convenience Sampling (n = 20–30 university students, counterbalanced A/B order)</td>
+            </tr>
+            <tr>
+              <td className="py-2.5 pr-4 font-semibold text-white">Hypotheses (α = 0.05)</td>
+              <td className="py-2.5">
+                H₀: Mean WPM &amp; accuracy are equal across formats. H₁: DyslexEase yields significantly higher WPM/accuracy.
+              </td>
+            </tr>
+            <tr>
+              <td className="py-2.5 pr-4 font-semibold text-white">Statistical Test</td>
+              <td className="py-2.5">Paired Samples t-test (using exported CSV from the A/B Experiment tab)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }
