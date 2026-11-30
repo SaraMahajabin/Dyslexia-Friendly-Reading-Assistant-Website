@@ -148,3 +148,16 @@ export const EXPERIMENT_PASSAGES = {
     ],
   },
 };
+
+export const SUS_QUESTIONS = [
+  'I think that I would like to use this reading assistant frequently.',
+  'I found the reading assistant unnecessarily complex.',
+  'I thought the reading assistant was easy to use.',
+  'I think that I would need technical support to use this system.',
+  'I found the various tools (fonts, spacing, ruler, audio) well integrated.',
+  'I thought there was too much inconsistency in this interface.',
+  'I would imagine that most people would learn to use this very quickly.',
+  'I found the interface very cumbersome to use.',
+  'I felt very confident using the reading assistant.',
+  'I needed to learn a lot of things before I could get going with this tool.',
+];
